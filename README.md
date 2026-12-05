@@ -8,4 +8,4 @@ The logo is the same brushes, painted once and saved under `assets/`.
 
 The tools live in their own repos, starting with [seams](https://github.com/Cintu07/seams).
 
-The font is East Sea Dokdo by YoonDesign, under the SIL Open Font License (`fonts/`).
+The headline is East Sea Dokdo by YoonDesign (SIL Open Font License). The text is CMU Serif and the subheadings CMU Typewriter, the same as the blog, under their own licences in `fonts/`.
