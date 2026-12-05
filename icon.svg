@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44">
+  <style>
+    .p { stroke: #256f3e; }
+    @media (prefers-color-scheme: dark) { .p { stroke: #8fdba8; } }
+  </style>
+  <g id="phi" class="p" fill="none" stroke-width="4" stroke-linecap="square">
+    <ellipse cx="22" cy="22" rx="13" ry="10"/>
+    <line x1="22" y1="4" x2="22" y2="40"/>
+  </g>
+</svg>

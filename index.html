@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tinyphi · small programs that run fast</title>
+<meta name="description" content="tinyphi makes small programs that run fast and are free to use. Its first tool is seams, a diff viewer that opens a million-line diff in the browser in 0.19 s.">
+<meta name="author" content="Pawan Kalyan">
+<link rel="canonical" href="https://tinyphi.tech/">
+<meta name="theme-color" content="#c3dbc8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#252f39" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tinyphi.tech/">
+<meta property="og:site_name" content="tinyphi">
+<meta property="og:title" content="tinyphi · small programs that run fast">
+<meta property="og:description" content="tinyphi makes small programs that run fast and are free to use. Its first tool is seams, a diff viewer for files too big for everything else.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@pawankalyandev">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/dotgothic16-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Plex"; src: url("fonts/ibm-plex-mono-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plex"; src: url("fonts/ibm-plex-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Dot"; src: url("fonts/dotgothic16-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+/* seams' sage by day and dusk by night, so the two sites read as one family */
+:root {
+  --page: #c3dbc8; --card: #d3e6d6; --ink: #1b2a21; --soft: #45624e; --line: #9fbfa6; --accent: #256f3e;
+  --mono: "Plex", "Cascadia Mono", Consolas, monospace; --pixel: "Dot", "Plex", monospace;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --page: #252f39; --card: #2c3742; --ink: #ece5d2; --soft: #a1adb4; --line: #3c4855; --accent: #8fdba8; }
+}
+* { box-sizing: border-box; }
+html { background: var(--page); }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); color: var(--ink);
+  font: 400 15px/1.65 var(--mono); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { color: var(--ink); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+main, footer { width: 100%; max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 5vw, 32px); }
+main { flex: 1; padding-top: clamp(56px, 14vh, 140px); }
+.mark { display: flex; align-items: center; gap: 16px; margin: 0 0 28px; }
+.mark svg { width: 44px; height: 44px; flex: none; color: var(--accent); }
+h1 { margin: 0; font: 400 clamp(40px, 9vw, 64px)/1 var(--pixel); letter-spacing: 0.08em; }
+.lede { margin: 0 0 64px; max-width: 34em; font-size: 17px; color: var(--soft); }
+h2 { margin: 0 0 16px; font: 400 13px/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--soft); }
+.tool { display: block; padding: 24px 26px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
+.tool h3 { margin: 0 0 8px; font: 400 28px/1 var(--pixel); letter-spacing: 0.1em; }
+.tool p { margin: 0 0 18px; }
+.tool .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; font-weight: 500; }
+footer { padding-top: 72px; padding-bottom: 32px; font-size: 13px; color: var(--soft); }
+footer p { margin: 0; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <div class="mark">
+    <svg viewBox="0 0 44 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square"><ellipse cx="22" cy="22" rx="13" ry="10"/><line x1="22" y1="4" x2="22" y2="40"/></svg>
+    <h1>tinyphi</h1>
+  </div>
+  <p class="lede">tinyphi makes small programs that run fast. All of it is free and open source, under the MIT licence.</p>
+
+  <h2>Tools</h2>
+  <article class="tool">
+    <h3>seams</h3>
+    <p>A diff viewer for files too big for everything else. The engine is x86-64 assembly, ported to WebAssembly, and the view is drawn with WebGL. A million-line diff opens in the browser in 0.19 s, and a whole GitHub pull request can be reviewed in it with the comments kept in sync.</p>
+    <p class="links"><a href="https://cintu07.github.io/seams/">open seams</a><a href="https://github.com/Cintu07/seams">source</a></p>
+  </article>
+</main>
+<footer>
+  <p>Made by <a href="https://pawann.dev">Pawan Kalyan</a> in India · <a href="https://github.com/Cintu07">GitHub</a> · <a href="https://x.com/pawankalyandev">X</a></p>
+</footer>
+</body>
+</html>
