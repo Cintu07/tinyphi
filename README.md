@@ -1,9 +1,11 @@
 # tinyphi.tech
 
-The page at [tinyphi.tech](https://tinyphi.tech), served by GitHub Pages from `main`.
+The page at [tinyphi.tech](https://tinyphi.tech). It's one HTML file, served as it is by GitHub Pages and Vercel.
 
-`index.html` is built from `src/page.html` by `node build.mjs`. The drawings aren't image files. `build.mjs` sketches them as SVG paths from a fixed seed, with lines that run past their corners the way a quick pen sketch does, and SVG filters add the crayon grain. The footer gives the page's weight with fonts and drawings, and the build measures that number again on every run.
+The shop front at the top is painted in the browser when the page opens, with the standalone build of [p5.brush](https://github.com/acamposuribe/p5.brush) (`vendor/brush.esm.js`, MIT). `hero.mjs` holds the drawing as a list of pen and watercolour steps from a fixed seed, so every visit gets the same picture. Browsers without WebGL2 get `assets/shop.webp` instead. After changing `hero.mjs`, serve the folder on port 8000 and run `node poster.mjs` to save that image and `assets/shop.jpg`, the picture link previews use.
+
+The logo is the same brushes, painted once and saved under `assets/`.
 
 The tools live in their own repos, starting with [seams](https://github.com/Cintu07/seams).
 
-The headings use Pinyon Script and Playfair Display italic, the text uses IBM Plex Mono, and all three are under the SIL Open Font License. The hangul on the seal is Nanum Brush Script, stored as outlines in `src/seal.json`, so the page doesn't load a Korean font for five letters.
+The font is East Sea Dokdo by YoonDesign, under the SIL Open Font License (`fonts/`).
