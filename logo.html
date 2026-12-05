@@ -1,0 +1,32 @@
+<!doctype html><meta charset=utf8><title>tinyphi logo</title>
+<style>body{margin:0;background:#f3ece0} #p canvas{width:600px;height:600px;display:block}</style><div id=p></div>
+<script type=module>
+// the logo: a phi whose bowl is a golden spiral. it winds in to a red dot that sits in a gap in the stem.
+// the stem is phi times the height of the bowl. open logo.html for the large mark and logo.html?small for the
+// heavier one the favicon and the 192px icon are cut from; ?d=2 paints at 1200px, ?d=6.8266667 at 4096px.
+import * as brush from './vendor/brush.esm.js';
+const q = new URLSearchParams(location.search), small = q.has('small'), D = +(q.get('d') || 1), S = 600;
+const t = { paper: '#f3ece0', ink: '#24427f', glow: '#f0b04a', red: '#c8452f' };
+const PHI = (1 + Math.sqrt(5)) / 2;
+const k = small ? { w: 12, stem: 17, Q: 3.35, R: 196, gap: 50, dot: 24, end: 92, seed: 7 } : { w: 7, stem: 10, Q: 3.7, R: 190, gap: 30, dot: 15, end: 88, seed: 7 };
+
+const c = brush.createCanvas(S, S, { parent: document.getElementById('p'), pixelDensity: D });
+c.id = 'logo'; c.removeAttribute('style');
+brush.angleMode(brush.DEGREES); brush.clear(t.paper); brush.scaleBrushes(3.2);
+brush.seed(k.seed); brush.noiseSeed(7); brush.translate(-S / 2, -S / 2); brush.wiggle(0.4);
+
+// a golden spiral: the radius shrinks by phi every quarter turn, starting at the top and turning clockwise
+const cx = 300, cy = 300 + 0.31 * k.R, pts = [];
+for (let i = 0; i <= k.Q * 14; i++) { const th = (i / 14) * Math.PI / 2, r = k.R * Math.pow(PHI, -th / (Math.PI / 2)), a = -Math.PI / 2 + th; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+
+// the ochre disc first: watercolour mixes with whatever is under it, so it goes down before the ink
+brush.noStroke(); brush.fill(t.glow, 180); brush.fillBleed(0.12, 'out'); brush.fillTexture(0.6, 0.55); brush.circle(306, 304, 150); brush.noFill();
+brush.set('pen', t.ink, k.w); brush.beginShape(); for (const p of pts) brush.vertex(...p); brush.endShape();
+brush.set('pen', t.ink, k.stem); brush.line(cx + 3, k.end, cx + 0.6, cy - k.gap);
+brush.set('pen', t.ink, k.stem); brush.line(cx - 0.6, cy + k.gap, cx - 3, S - k.end);
+brush.render();
+// the red dot in its own pass, on bare paper, so it stays red
+brush.noStroke(); brush.fill(t.red, 235); brush.fillBleed(0.03); brush.fillTexture(0.45, 0.7); brush.circle(cx, cy, k.dot); brush.noFill();
+brush.render();
+window.done = true;
+</script>
