@@ -6,6 +6,8 @@ The temple at the top is painted in the browser when the page opens, with the st
 
 The logo is a phi whose bowl is a golden spiral. A golden spiral has the same shape at every size, and this one winds in to a red dot in a gap in the stem. It's painted with the same brushes and saved under `assets/`, with a heavier version for the small icons.
 
+`og.html` is the picture link previews show, and `poster.mjs` saves it as `assets/og.png` along with the temple. When a new tool ships, add an item to `feed.xml` and bump the date in `sitemap.xml`.
+
 Each tool lives in its own repo. The first is [seams](https://github.com/Cintu07/seams).
 
 The headline is East Sea Dokdo by YoonDesign (SIL Open Font License). The text is CMU Serif and the subheadings CMU Typewriter, the same as the blog, under their own licences in `fonts/`.

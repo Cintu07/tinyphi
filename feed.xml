@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>tinyphi</title>
+    <link>https://tinyphi.tech/</link>
+    <atom:link href="https://tinyphi.tech/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>small, free programs for the computers people already own. new tools and writing from tinyphi.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <image>
+      <url>https://tinyphi.tech/assets/logo-192.png</url>
+      <title>tinyphi</title>
+      <link>https://tinyphi.tech/</link>
+    </image>
+    <item>
+      <title>software for the computer you already have</title>
+      <link>https://tinyphi.tech/</link>
+      <guid isPermaLink="false">tinyphi-site-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 +0530</pubDate>
+      <description>a laptop with 8 gb of memory can struggle with a browser and an editor open. why that happened, and how tinyphi builds programs that don't add to it.</description>
+    </item>
+    <item>
+      <title>seams, a diff viewer for files too big for everything else</title>
+      <link>https://cintu07.github.io/seams/</link>
+      <guid isPermaLink="false">tinyphi-seams-2026-11-06</guid>
+      <pubDate>Fri, 06 Nov 2026 18:28:00 +0530</pubDate>
+      <description>the first tinyphi tool. it opens a million-line diff in the browser in 0.19 s, and its diff engine is 5,943 bytes of webassembly. free and open source under the mit licence.</description>
+    </item>
+  </channel>
+</rss>

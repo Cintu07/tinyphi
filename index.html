@@ -2,24 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>tinyphi · software for the computer you already have</title>
-<meta name="description" content="tinyphi makes small programs that run well on ordinary computers, and gives all of them away. the first is seams, a diff viewer that opens a million-line diff in the browser in 0.19 s.">
+<meta name="description" content="tinyphi makes small, free programs for the computers people already own. why a laptop with 8 gb of memory struggles with a browser and an editor open, how we build instead, and seams, our first tool.">
+<meta name="author" content="tinyphi">
 <link rel="canonical" href="https://tinyphi.tech/">
 <meta name="theme-color" content="#f3ece0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tinyphi.tech/">
 <meta property="og:site_name" content="tinyphi">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="tinyphi · software for the computer you already have">
-<meta property="og:description" content="small programs that run well on ordinary computers, free and open source. the first is seams, a diff viewer for files too big for everything else.">
-<meta property="og:image" content="https://tinyphi.tech/assets/temple.jpg">
+<meta property="og:description" content="small, free programs for the computers people already own. the first is seams, a diff viewer for files too big for everything else.">
+<meta property="og:image" content="https://tinyphi.tech/assets/og.png">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="720">
-<meta property="og:image:alt" content="a watercolour greek temple with phi in the pediment, a lit doorway, an olive tree and a cypress">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="tinyphi: software for the computer you already have, next to a watercolour greek temple with tinyphi on its architrave">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tinyphi.tech/assets/temple.jpg">
-<link rel="icon" type="image/png" href="assets/favicon-64.png">
+<meta name="twitter:site" content="@pawankalyandev">
+<meta name="twitter:title" content="tinyphi · software for the computer you already have">
+<meta name="twitter:description" content="small, free programs for the computers people already own.">
+<meta name="twitter:image" content="https://tinyphi.tech/assets/og.png">
+<meta name="twitter:image:alt" content="tinyphi: software for the computer you already have, next to a watercolour greek temple">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" href="assets/favicon-64.png" sizes="64x64">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="tinyphi" href="/feed.xml">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [
+  {"@type": "Organization", "@id": "https://tinyphi.tech/#org", "name": "tinyphi", "url": "https://tinyphi.tech/",
+   "logo": "https://tinyphi.tech/assets/icon-512.png", "description": "small, free programs for the computers people already own",
+   "sameAs": ["https://github.com/Cintu07", "https://x.com/pawankalyandev"]},
+  {"@type": "WebSite", "@id": "https://tinyphi.tech/#site", "url": "https://tinyphi.tech/", "name": "tinyphi", "inLanguage": "en", "publisher": {"@id": "https://tinyphi.tech/#org"}},
+  {"@type": "SoftwareApplication", "name": "seams", "url": "https://cintu07.github.io/seams/", "applicationCategory": "DeveloperApplication",
+   "operatingSystem": "any, in a browser", "description": "a diff viewer for files too big for everything else",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://tinyphi.tech/#org"}}
+]}
+</script>
 <link rel="preload" href="fonts/east-sea-dokdo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cmu-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="modulepreload" href="hero.mjs">
@@ -33,9 +54,10 @@
   --paper: #f3ece0; --ink: #24427f; --text: #2b3350; --soft: #5b6f9a; --rule: rgba(36, 66, 127, .2); --accent: #c8452f;
   --hand: "Dokdo", "Segoe Print", cursive; --serif: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
   --type: "CMU Typewriter", "Courier Prime", "Courier New", monospace; --grain: .045;
+  --gutter: max(clamp(18px, 4vw, 56px), env(safe-area-inset-left), env(safe-area-inset-right));
 }
 * { box-sizing: border-box; }
-html { background: var(--paper); color-scheme: light; }
+html { background: var(--paper); color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
 body { margin: 0; color: var(--text); font: 400 20px/1.72 var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden; text-transform: lowercase; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: var(--grain); mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
@@ -46,25 +68,27 @@ p { margin: 0 0 1.1em; }
 .label { font: 700 14px/1.4 var(--type); letter-spacing: .06em; color: var(--soft); }
 
 /* ------------------------------------------------------------ corners */
-.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px clamp(18px, 4vw, 56px); }
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: max(26px, env(safe-area-inset-top)) var(--gutter) 26px; }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 700 17px/1 var(--type); letter-spacing: .04em; color: var(--ink); }
 .brand img { width: 40px; height: 40px; border-radius: 9px; }
 .top nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
-.top nav a { text-decoration: none; }
+.top nav a, .bottom nav a { text-decoration: none; padding: 12px 0; } /* a finger-sized target without moving the text */
 .top nav a:hover { color: var(--accent); }
 
 /* ------------------------------------------------------------ hero */
-.hero { padding: clamp(10px, 3vh, 36px) clamp(18px, 4vw, 56px) 0; text-align: center; }
-h1 { margin: 0 auto; max-width: 15em; font: 400 clamp(54px, 8.4vw, 124px)/.92 var(--hand); color: var(--ink); letter-spacing: -.005em; }
+.hero { padding: clamp(10px, 3vh, 36px) var(--gutter) 0; text-align: center; }
+/* the headline is always two lines: "software for the computer" is 8.24em wide in dokdo, so the size follows the column */
+h1 { margin: 0 auto; font: 400 min(124px, calc((100vw - 2 * var(--gutter)) / 8.7))/.98 var(--hand); color: var(--ink); letter-spacing: -.005em; text-wrap: balance; }
 h1 .lit { color: var(--accent); }
-.temple { position: relative; margin: clamp(28px, 5vh, 60px) auto 0; max-width: 1120px; aspect-ratio: 1200 / 720; container-type: inline-size; color: #24427f; }
+.temple { position: relative; margin: clamp(28px, 5vh, 60px) auto 0; max-width: 1120px; aspect-ratio: 1200 / 720; color: #24427f; }
+.temple .art { position: absolute; inset: 0; container-type: inline-size; }
 .temple canvas, .temple img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .temple img { visibility: hidden; }
 .temple.still img { visibility: visible; }
 .temple .name { position: absolute; z-index: 2; left: 50%; top: 38.2%; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap;
   font: 400 3.1cqw/1 var(--hand); letter-spacing: .34em; padding-left: .34em; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .temple.lettered .name, .temple.still .name { opacity: 1; }
-.lede { margin: clamp(30px, 5vh, 56px) auto 0; max-width: 30em; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5; color: var(--text); }
+.lede { margin: clamp(30px, 5vh, 56px) auto 0; max-width: 30em; text-wrap: balance; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5; color: var(--text); }
 
 /* ------------------------------------------------------------ the column */
 main { max-width: 660px; margin: 0 auto; padding: 0 22px; }
@@ -74,13 +98,29 @@ h2 { margin: 0 0 18px; font: 700 20px/1.3 var(--type); color: var(--ink); paddin
 .seams { margin-top: clamp(64px, 11vh, 120px); padding-top: 22px; border-top: 1px dashed var(--rule); }
 
 /* ------------------------------------------------------------ corners again */
-.bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: clamp(90px, 16vh, 170px) clamp(18px, 4vw, 56px) 30px; }
+.bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: clamp(90px, 16vh, 170px) var(--gutter) max(30px, env(safe-area-inset-bottom)); }
 .bottom nav { display: flex; gap: 22px; }
-.bottom nav a { text-decoration: none; }
 
 @media (max-width: 720px) {
-  body { font-size: 19px; }
+  body { font-size: 18px; line-height: 1.66; }
+  .top { padding-top: max(18px, env(safe-area-inset-top)); padding-bottom: 8px; }
   .top nav .hide { display: none; }
+  /* on a phone the painting runs edge to edge and crops in to the temple, so the columns and the name stay big
+     enough to read. the olive and the cypress fall off the sides. */
+  .temple { margin: 26px calc(-1 * var(--gutter)) 0; aspect-ratio: 888 / 720; overflow: hidden; }
+  .temple .art { inset: 0 auto 0 -17.568%; width: 135.135%; } /* shows x 156 to 1044 of the 1200-wide painting */
+  .lede { margin-top: 26px; font-size: clamp(16.5px, 5.1vw, 20px); }
+  main { padding: 0 var(--gutter); }
+  section { padding-top: 60px; }
+  h2 { font-size: 17px; }
+  .rules p { padding-left: 16px; }
+  .seams { margin-top: 60px; }
+  .bottom { padding-top: 80px; justify-content: center; text-align: center; flex-direction: column; gap: 4px; }
+}
+@media (max-width: 360px) {
+  .brand img { width: 34px; height: 34px; }
+  .top nav { gap: 12px; }
+  .label { font-size: 13px; letter-spacing: .03em; }
 }
 @media (prefers-reduced-motion: reduce) { .temple .name { transition: none; } }
 </style>
@@ -95,30 +135,78 @@ h2 { margin: 0 0 18px; font: 700 20px/1.3 var(--type); color: var(--ink); paddin
 <div class="hero">
   <h1>software for the computer you <span class="lit">already</span> have</h1>
   <figure class="temple" id="temple" role="img" aria-label="a watercolour greek temple with tinyphi on the architrave, phi in the pediment, a lit doorway between six columns, an olive tree and a cypress">
-    <img src="assets/temple.webp" alt="" width="1200" height="720">
-    <span class="name">tinyphi</span>
+    <div class="art" id="art">
+      <img src="assets/temple.webp" alt="" width="1200" height="720">
+      <span class="name">tinyphi</span>
+    </div>
   </figure>
-  <p class="lede">tinyphi makes small programs that run well on ordinary computers, and gives all of them away.</p>
+  <p class="lede">tinyphi makes small, free programs for the computers people already own.</p>
 </div>
 
 <main>
   <section>
-    <h2>what we're trying to do</h2>
-    <p>most computers in the world aren't new. they're four or five years old, with 8 gb of memory, and they were fast enough the day they were bought. the hardware didn't get slower. the software got heavier, and now a browser, a chat app and an editor can fill that memory before anyone has opened a large file.</p>
-    <p>a lot of that weight comes from assuming everyone has a fast machine. developers usually do. everyone else pays for it in waiting, and then in the price of a new laptop.</p>
-    <p>tinyphi makes programs for the computers people actually have. each one does one job, and it should use about as much memory as the job needs, on the first morning and after it has been open for a week. they're free and open source under the mit licence, and they'll stay free.</p>
+    <h2>a fast computer that struggles</h2>
+    <p>the computers people use today have processors and storage that would have sounded absurd twenty years ago, and decades of operating system work behind them. open a browser next to a code editor on one of them and it can still start to struggle. somewhere along the way that became a normal part of using a computer, and most of us stopped noticing.</p>
+    <p>what counts as reasonable has moved. a browser tab holding several hundred megabytes isn't worth mentioning anymore, nobody is surprised when a text editor uses a gigabyte or two, and desktop apps ship a whole browser engine inside them, sometimes just to show a few forms. each of those decisions had a sensible reason when someone made it. together they've taken us somewhere nobody chose.</p>
+  </section>
+
+  <section>
+    <h2>what fifty posts cost</h2>
+    <p>take scrolling through x. to the person scrolling it's some text, some pictures and a few buttons. to the computer it's a javascript runtime, a dom tree, style and layout passes, decoded images, application state, network requests and caches, plus everything the browser needs to keep itself running.</p>
+    <p>none of that is waste on its own. a browser has to run any code from any website safely, and that's a very hard problem. the odd part is the gap. the text in fifty posts comes to a few kilobytes, and the tab showing it takes hundreds of megabytes. reading an article works the same way, and so does checking messages, and neither of those is a hard problem for a computer, yet the software we've built around them often is.</p>
+    <p>we're not saying every app should be a static html page. we do think the industry has become rather generous about what it calls necessary overhead.</p>
+  </section>
+
+  <section>
+    <h2>the browser doesn't have to do everything</h2>
+    <p>the people who build chromium, firefox and webkit have one of the hardest jobs in software. a browser runs untrusted code, keeps processes apart, draws graphics, handles accessibility and still opens websites written twenty years ago. it's remarkable that it works at all.</p>
+    <p>what we're less sure about is the browser becoming the default home for every kind of program. a program built to run any website has to be ready for anything, while a program built to read one service already knows what its data looks like and how it will be shown on screen. a client made only for x or reddit could fetch structured data from an api, keep a cache with a fixed size and draw everything with a small set of parts. whether those companies would ever allow it is another matter, between api access, logins, keeping up with new features and how most of them feel about third-party clients. the difference in design is still worth thinking about.</p>
+    <p>there's plenty to do inside browsers too. freezing a tab you aren't using stops it running but can leave most of its memory allocated. discarding it gets the memory back and throws away everything the page was doing. very little has been tried in between, like working out which state a page actually needs to keep and how cheaply the rest could be rebuilt.</p>
+    <p>images are another case. an ordinary 4000 × 3000 photo, decoded at four bytes a pixel, takes about 48 mb. shown at a quarter of that size, most of those bytes do nothing. browsers already help here. the wider point is that the form that's easiest for the software to hold isn't always the form the task needs.</p>
+    <p>no single trick will fix browser memory. it'll come from hundreds of dull decisions about allocation, caching, rendering and how long things are kept. those don't make exciting product announcements, which is probably why so few of them get made.</p>
+  </section>
+
+  <section id="hardware">
+    <h2>hardware is cheap, depending on who you ask</h2>
+    <p>developer time is expensive and hardware is cheap. that's an old rule in software. when a company owns its servers and can weigh the price of an optimisation against the price of another machine, that's good advice. it's a different deal when the hardware belongs to somebody else, because then the person paying for the shortcut isn't the person who took it.</p>
+    <p>an extra gigabyte of memory is hardly noticeable on a developer's desk with 64 gb. on a laptop with 8 gb that's running a few other programs, it means more swapping, longer pauses and a machine that's unpleasant to use. both computers are doing the same thing for the person in front of them, and one of them simply has more room to hide the overhead.</p>
+    <p>hardware doesn't cost the same everywhere. students, small businesses and people on ordinary wages are trying to get another three or four years out of laptops that still work fine. what they need hasn't changed. they browse, write documents, talk to people and maybe do a bit of programming. the hardware it takes to do that comfortably keeps going up anyway.</p>
+    <p>it's easy for developers to forget this, because the machines they build on look nothing like the machines their software ends up on. if a program feels fast on the computer it was written on, it gets called fast. the cost of that assumption doesn't disappear. it shows up on somebody else's computer, and eventually in the price of their next one.</p>
+  </section>
+
+  <section id="ai">
+    <h2>about ai</h2>
+    <p>everything is becoming an ai product right now. some of the technology is fascinating, and there are uses of it we wouldn't want to give up. building a feature because it solves a problem is one thing. building it because the market expects it to exist is another, and a fair amount of what ships at the moment looks like the second kind.</p>
+    <p>not every ai feature costs much on your own machine, since many of them just send a request to a server and wait. even then there's more to maintain, more dependencies, and resources being spent somewhere. running a model locally brings its own bill in memory, storage and battery.</p>
+    <p>the trouble starts when these features become part of how an app always runs, whether or not the person using it wants them. if you open a text editor to change one line in a config file, it should cost about what editing a text file costs.</p>
+    <p>the industry has also become very good at making complicated software look simple. a nice interface can hide a huge amount of machinery, which is often kind to the person using it. it hides the unnecessary parts as well, sometimes even from the people building the product. we think some of the best ai engineering of the next few years will go into making it cheaper to run, more careful about when it runs, and better at staying out of the way.</p>
+  </section>
+
+  <section>
+    <h2>we've been here before</h2>
+    <p>niklaus wirth wrote a plea for lean software in 1995. reading it now is a little depressing. thirty years of extraordinary hardware later, the conversation hasn't moved.</p>
+    <p>none of this is nostalgia for old software. modern programs do things their predecessors couldn't, and most of the abstractions we lean on exist for good reasons. frameworks let small teams build and maintain big products. garbage collection got rid of whole kinds of bugs, and process isolation made browsers safer. accessibility, translation and security all add complexity that's worth having. a program written in c isn't automatically better than one written in javascript either. making software reliable and easy to change is a hard engineering problem by itself.</p>
+    <p>what we'd like is more attention on what our decisions cost while a program runs. when a team adds a dependency, it usually asks how much time it saves and whether anyone maintains it. it could also ask what the dependency allocates, what it starts up on launch and whether the program needs most of it at all.</p>
   </section>
 
   <section id="how" class="rules">
     <h2>how we build</h2>
-    <p>we set a memory budget before writing code, and we measure after a full day of use, not after the first thirty seconds.</p>
-    <p>we don't ship a whole browser engine to draw one window.</p>
-    <p>nothing runs unless you ask for it, and that includes ai features.</p>
-    <p>there's no sign-up and no tracking, and there's no paid tier.</p>
-    <p>we know when to stop. a week spent saving a few kilobytes is usually a week wasted.</p>
+    <p>every program gets a memory budget before any code is written, the same way it gets a list of features.</p>
+    <p>we measure after a full working day of use. the first thirty seconds tell you very little.</p>
+    <p>a dependency gets judged twice, once on the time it saves us and once on what it costs you while it runs.</p>
+    <p>we don't ship a whole browser engine to draw one window, when a few kilobytes of native code can draw the same window and the rest of the engine would sit in memory doing nothing.</p>
+    <p>nothing runs unless you ask. that includes ai.</p>
+    <p>there's no sign-up, no tracking and no paid tier. everything is free and open source under the mit licence.</p>
+    <p>we know when to stop. a week spent saving a few kilobytes is a week wasted, and a tiny program nobody can use is pointless. the aim is to cut unnecessary work, never useful work.</p>
   </section>
 
-  <p id="seams" class="seams">our first one is <a href="https://cintu07.github.io/seams/">seams</a>, a diff viewer that opens a million-line diff in the browser in 0.19 s.</p>
+  <section>
+    <h2>what we're working towards</h2>
+    <p>picture leaving your programs open without checking every so often which one is eating your memory. or keeping a laptop for seven or eight years because the software on it never outgrew it. given how capable computers are now, neither seems like much to ask.</p>
+    <p>we'd like efficiency to be something people take pride in again, as an ordinary part of building good software. making a complicated task cheap to run usually means understanding the problem better, and that's the part of the work we enjoy most.</p>
+  </section>
+
+  <p id="seams" class="seams">the first thing we made is <a href="https://cintu07.github.io/seams/">seams</a>, a diff viewer for files too big for everything else. it opens a million-line diff in 0.19 s, and its diff engine is 5,943 bytes of webassembly. the code is on <a href="https://github.com/Cintu07/seams">github</a>.</p>
 </main>
 
 <footer class="bottom label">
@@ -134,7 +222,7 @@ const gl = document.createElement('canvas').getContext('webgl2');
 if (!gl) still();
 else import('./hero.mjs').then(({ paint }) => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return paint(temple, { animate: !calm, onInk: () => temple.classList.add('lettered') });
+  return paint(document.getElementById('art'), { animate: !calm, onInk: () => temple.classList.add('lettered') });
 }).catch(still);
 </script>
 </body>

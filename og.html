@@ -1,0 +1,27 @@
+<!doctype html><meta charset=utf8><title>tinyphi share image</title>
+<!-- the picture link previews show (assets/og.png, 1200x630). made by poster.mjs from this page; not deployed -->
+<style>
+@font-face { font-family: "Dokdo"; src: url("fonts/east-sea-dokdo.woff2") format("woff2"); }
+@font-face { font-family: "CMU Serif"; src: url("fonts/cmu-serif.woff2") format("woff2"); }
+@font-face { font-family: "CMU Typewriter"; src: url("fonts/cmu-typewriter-bold.woff2") format("woff2"); font-weight: 700; }
+html, body { margin: 0; }
+.card { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #f3ece0; color: #24427f; }
+.brand { position: absolute; left: 64px; top: 56px; display: flex; align-items: center; gap: 14px; font: 700 26px/1 "CMU Typewriter", monospace; letter-spacing: .04em; }
+.brand img { width: 56px; height: 56px; border-radius: 12px; }
+h1 { position: absolute; z-index: 2; left: 64px; top: 186px; margin: 0; font: 400 60px/1.05 "Dokdo", cursive; white-space: nowrap; }
+h1 span { color: #c8452f; }
+p { position: absolute; left: 66px; top: 352px; width: 460px; margin: 0; font: 400 27px/1.45 "CMU Serif", serif; color: #2b3350; }
+.url { position: absolute; left: 66px; bottom: 54px; font: 700 21px/1 "CMU Typewriter", monospace; letter-spacing: .06em; color: #5b6f9a; }
+/* the temple, cropped to x 156..1044 of the 1200-wide painting, like the phone view */
+.art { position: absolute; right: 26px; top: 88px; width: 560px; height: 454px; overflow: hidden; }
+.art img { position: absolute; left: -98.4px; top: 0; width: 756.8px; height: 454px; }
+.art span { position: absolute; left: 280px; top: 173px; transform: translate(-50%, -50%); font: 400 23.5px/1 "Dokdo", cursive; letter-spacing: .34em; padding-left: .34em; white-space: nowrap; }
+</style>
+<div class="card" id="card">
+  <div class="brand"><img src="assets/logo-192.png" alt="">tinyphi</div>
+  <h1>software for the computer<br>you <span>already</span> have</h1>
+  <p>small, free programs for the computers people already own.</p>
+  <div class="url">tinyphi.tech</div>
+  <div class="art"><img src="assets/temple.webp" alt=""><span>tinyphi</span></div>
+</div>
+<script>Promise.all([document.fonts.ready, ...[...document.images].map(i => i.decode())]).then(() => { window.ready = true; });</script>
