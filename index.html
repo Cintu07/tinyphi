@@ -6,8 +6,7 @@
 <title>tinyphi · software for the computer you already have</title>
 <meta name="description" content="tinyphi makes small programs that run well on ordinary computers, and gives all of them away. the first is seams, a diff viewer that opens a million-line diff in the browser in 0.19 s.">
 <link rel="canonical" href="https://tinyphi.tech/">
-<meta name="theme-color" content="#f3ece0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#172a52" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3ece0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tinyphi.tech/">
 <meta property="og:site_name" content="tinyphi">
@@ -29,22 +28,17 @@
 @font-face { font-family: "CMU Serif"; src: url("fonts/cmu-serif.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "CMU Typewriter"; src: url("fonts/cmu-typewriter-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
-/* colours come from the painting: blue ink, cream paper, ochre light, brick red */
+/* colours come from the painting: blue ink, cream paper, brick red. one theme only: watercolour is made on light paper and only darkens it, so the page stays paper too */
 :root {
   --paper: #f3ece0; --ink: #24427f; --text: #2b3350; --soft: #5b6f9a; --rule: rgba(36, 66, 127, .2); --accent: #c8452f;
   --hand: "Dokdo", "Segoe Print", cursive; --serif: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
   --type: "CMU Typewriter", "Courier Prime", "Courier New", monospace; --grain: .045;
 }
-@media (prefers-color-scheme: dark) {
-  /* night: the ink becomes the sky, the paper becomes the text, the doorway's ochre is the light */
-  :root { --paper: #172a52; --ink: #f3ece0; --text: #e3dccd; --soft: #9dbbe6; --rule: rgba(157, 187, 230, .25); --accent: #f0b04a; --grain: .06; }
-}
 * { box-sizing: border-box; }
-html { background: var(--paper); color-scheme: light dark; }
+html { background: var(--paper); color-scheme: light; }
 body { margin: 0; color: var(--text); font: 400 20px/1.72 var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden; text-transform: lowercase; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: var(--grain); mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
-@media (prefers-color-scheme: dark) { body::after { mix-blend-mode: screen; } }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
@@ -70,10 +64,6 @@ h1 .lit { color: var(--accent); }
 .temple .name { position: absolute; z-index: 2; left: 50%; top: 38.2%; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap;
   font: 400 3.1cqw/1 var(--hand); letter-spacing: .34em; padding-left: .34em; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
 .temple.lettered .name, .temple.still .name { opacity: 1; }
-@media (prefers-color-scheme: dark) {
-  /* watercolour only darkens, so at night the painting hangs as a card of paper */
-  .temple { background: #f3ece0; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(6, 14, 34, .55); }
-}
 .lede { margin: clamp(30px, 5vh, 56px) auto 0; max-width: 30em; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5; color: var(--text); }
 
 /* ------------------------------------------------------------ the column */
