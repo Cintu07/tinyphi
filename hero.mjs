@@ -1,134 +1,96 @@
-// The shop front at the top of the page, painted with p5.brush (standalone build, no p5) when the page
-// opens: the pen drawing first, then the watercolour. The same seed paints the same picture every time.
+// the picture at the top of the page: a small greek temple with phi in the pediment, painted with p5.brush
+// (standalone build, no p5) when the page opens. pen lines first, then the watercolour. the same seed paints
+// the same picture every time.
 import * as brush from './vendor/brush.esm.js';
 
-const W = 1200, H = 958, TOP = -200; // the drawing runs from y -200 to 758
+const W = 1200, H = 720;
+const t = { paper: '#f3ece0', ink: '#24427f', soft: '#5b6f9a', glow: '#f0b04a', blue: '#7ea4dc', deep: '#2f569c', red: '#c8452f', leaf: '#6f9a6a', dark: '#3f6b4a', sky: '#9dbbe6', stone: '#d9c9a8' };
 
-const t = { paper: '#f3ece0', ink: '#24427f', soft: '#5b6f9a', glow: '#f0b04a', glass: '#7ea4dc', door: '#2f569c', red: '#c8452f', pink: '#e0788a', leaf: '#6f9a6a', shade: '#8a9cc2', sky: '#9dbbe6' };
-
-// the drawing as a list of steps, so it can be painted a few steps per frame
 function plan() {
   const steps = [];
-  const pen = (w = 1.15) => brush.set('pen', t.ink, w * 1.35);
-  const fine = (w = 0.9) => brush.set('rotring', t.ink, w);
+  const pen = (w = 1) => brush.set('pen', t.ink, w * 1.55);
   const L = (x1, y1, x2, y2, w) => steps.push(() => { pen(w); brush.line(x1, y1, x2, y2); });
   const R = (x, y, w, h, wt) => steps.push(() => { pen(wt); brush.noFill(); brush.rect(x, y, w, h); });
-  const C = (x, y, r, wt) => steps.push(() => { pen(wt); brush.noFill(); brush.circle(x, y, r); });
-  const P = (pts, wt) => steps.push(() => { pen(wt); brush.noFill(); brush.polygon(pts); });
+  const P = (pts, wt, closed = true) => steps.push(() => { pen(wt); brush.noFill(); brush.beginShape(); for (const p of pts) brush.vertex(...p); brush.endShape(closed); });
   const S = (pts, wt, c = t.ink) => steps.push(() => { brush.set('pen', c, wt); brush.spline(pts, 0.5); });
-  const wash = (shape, color, alpha, bleed = 0.18, texture = [0.45, 0.35]) => steps.push(() => {
-    brush.noStroke(); brush.fill(color, alpha); brush.fillBleed(bleed, 'out'); brush.fillTexture(...texture);
-    shape(); brush.noFill();
+  const wash = (shape, color, alpha, bleed = 0.14, texture = [0.45, 0.35]) => steps.push(() => {
+    brush.noStroke(); brush.fill(color, alpha); brush.fillBleed(bleed, 'out'); brush.fillTexture(...texture); shape(); brush.noFill();
   });
-  const hatch = (shape, gap, angle, c = t.soft) => steps.push(() => {
-    brush.noFill(); brush.set('HB', c, 0.8); brush.hatch(gap, angle, { rand: 0.15, continuous: false, gradient: 0.2 });
-    shape(); brush.noHatch();
-  });
+  const spiral = (cx, cy, r, dir) => { const pts = []; for (let i = 0; i <= 22; i++) { const a = i * 0.55 * dir, k = r * (1 - i / 26); pts.push([cx + Math.cos(a) * k, cy + Math.sin(a) * k]); } return pts; };
+  const cols = [0, 1, 2, 3, 4, 5].map((i) => 270 + i * 132);
 
-  // ---- first a wash of sky, and a sun painted like the logo's disc
-  wash(() => brush.rect(30, -200, 1140, 190), t.sky, 78, 0.3, [0.35, 0.2]);
-  wash(() => brush.rect(230, -146, 38, 32), t.red, 120, 0.04);
-  wash(() => brush.circle(1046, -150, 34), t.glow, 175, 0.1, [0.55, 0.5]);
-  wash(() => brush.circle(1086, -112, 6), t.red, 230, 0.02, [0.4, 0.6]);
+  // ---- sky and sun first, so the temple is drawn into the light
+  wash(() => brush.rect(110, 60, 980, 500), t.sky, 60, 0.3, [0.35, 0.2]);
+  wash(() => brush.circle(1012, 112, 44), t.glow, 175, 0.1, [0.55, 0.5]);
+  wash(() => brush.circle(1060, 158, 7), t.red, 230, 0.02, [0.4, 0.6]);
+  wash(() => brush.circle(601, 166, 33), t.glow, 190, 0.06, [0.55, 0.5]);
 
   // ---- the pen drawing
-  // a chimney with a little smoke, and two birds
-  R(226, -150, 46, 38, 1.1); L(218, -156, 280, -156, 1.1);
-  S([[246, -162], [238, -176], [252, -186], [244, -198]], 0.8, t.soft); S([[258, -164], [266, -178], [256, -190]], 0.7, t.soft);
-  for (const [bx, by, k] of [[640, -168, 1], [690, -150, 0.8]]) { S([[bx - 14 * k, by - 6 * k], [bx - 6 * k, by - 9 * k], [bx, by]], 0.8); S([[bx, by], [bx + 7 * k, by - 10 * k], [bx + 16 * k, by - 7 * k]], 0.8); }
-  // the floor above the shop: eaves, walls, two french windows with shutters and balconies
-  L(130, -112, 1070, -112, 1.3); L(122, -104, 1078, -104, 1.1); L(140, -96, 1060, -96, 0.9);
-  L(150, -96, 150, 140); L(1050, -96, 1050, 140);
-  for (const x0 of [250, 810]) {
-    R(x0, -60, 140, 170, 1.2); L(x0 + 70, -60, x0 + 70, 110, 0.9); L(x0, -4, x0 + 140, -4, 0.7); L(x0, 50, x0 + 140, 50, 0.7);
-    for (const sx of [x0 - 46, x0 + 146]) { R(sx, -60, 40, 170, 1); for (let y = -44; y < 104; y += 13) L(sx + 5, y, sx + 35, y + 3, 0.5); }
-    L(x0 - 18, 72, x0 + 158, 72, 1.1); L(x0 - 18, 112, x0 + 158, 112, 1.1);
-    for (let x = x0 - 12; x < x0 + 158; x += 14) L(x, 72, x, 112, 0.6);
-    R(x0 + 8, 54, 124, 16, 0.9);
+  // pediment
+  P([[176, 216], [600, 94], [1024, 216]], 1.3, false);
+  P([[234, 207], [600, 112], [966, 207]], 1);
+  // cornice, frieze with a meander, architrave
+  L(170, 216, 1030, 216, 1.3); L(184, 226, 1016, 226, 1.1);
+  R(200, 226, 800, 36, 1.1);
+  for (let x = 212; x < 980; x += 38) P([[x, 256], [x, 232], [x + 24, 232], [x + 24, 250], [x + 10, 250], [x + 10, 241], [x + 17, 241]], 0.7, false);
+  L(200, 256, 1000, 256, 0.7);
+  R(200, 262, 800, 38, 1.1); // the page letters the name into this band
+  // columns: ionic capitals with volutes, fluted shafts, bases
+  for (const cx of cols) {
+    R(cx - 42, 300, 84, 9, 1);
+    L(cx - 30, 318, cx + 30, 318, 0.9);
+    S(spiral(cx - 31, 318, 11, 1), 0.9); S(spiral(cx + 31, 318, 11, -1), 0.9);
+    L(cx - 23, 324, cx - 26, 584, 1.1); L(cx + 23, 324, cx + 26, 584, 1.1);
+    for (const d of [-12, 0, 12]) L(cx + d, 334, cx + d * 1.06, 576, 0.45);
+    R(cx - 32, 584, 64, 7, 0.9); R(cx - 36, 591, 72, 6, 0.9);
   }
-  R(520, -30, 160, 60, 1.1); R(528, -22, 144, 44, 0.7);
-  for (const [x, y] of [[168, -70], [176, 12], [170, 96], [1006, -64], [1012, 20], [1004, 104], [470, 70], [716, -78]]) { L(x, y, x + 18, y, 0.6); L(x + 4, y + 9, x + 22, y + 9, 0.6); }
-  // cornice: stacked mouldings, a little shorter each time
-  for (const [a, b, y] of [[78, 1122, 140], [86, 1114, 150], [96, 1104, 162], [106, 1094, 176]]) L(a, y, b, y, 1.25);
-  L(78, 140, 78, 150, 1); L(1122, 140, 1122, 150, 1);
-  R(120, 176, 960, 124, 1.3);
-  L(108, 312, 1092, 312, 1.25); L(112, 322, 1088, 322, 1);
-  // pilasters
-  L(120, 322, 120, 700); L(148, 322, 148, 700); L(1052, 322, 1052, 700); L(1080, 322, 1080, 700);
-  L(112, 520, 156, 520, 1); L(1044, 520, 1088, 520, 1);
-  // the door
-  R(196, 352, 250, 330, 1.3);
-  R(208, 364, 110, 318, 1); R(322, 364, 112, 318, 1);
-  for (const x of [222, 336]) { R(x, 378, 82, 196, 0.9); R(x, 590, 82, 78, 0.9); }
-  L(222, 378, 254, 404, 0.8); L(254, 404, 254, 548, 0.8); L(254, 548, 222, 574, 0.8);
-  L(314, 520, 314, 556, 1); L(330, 520, 330, 556, 1);
-  // a lantern over the door
-  L(470, 330, 470, 352, 1); L(456, 352, 484, 352, 1); P([[458, 352], [482, 352], [478, 392], [462, 392]], 1); L(456, 392, 484, 392, 1);
-  // round plaque with phi
-  C(520, 470, 32, 1.1); steps.push(() => { pen(1); brush.circle(520, 470, 11); brush.line(520, 452, 520, 488); });
-  // the awning over the window
-  P([[586, 330], [1030, 330], [1046, 384], [570, 384]], 1.2);
-  for (let i = 1; i < 8; i++) { const x0 = 586 + i * 55.5, x1 = 570 + i * 59.5; L(x0, 330, x1, 384, 0.8); }
-  steps.push(() => { pen(1); brush.noFill(); brush.beginShape(); for (let i = 0; i <= 8; i++) { const x = 570 + i * 59.5; brush.vertex(x, 384); if (i < 8) brush.vertex(x + 29.75, 398); } brush.endShape(); });
-  // the window: frame, inner frame, the depth of the display
-  R(584, 404, 450, 236, 1.3); R(600, 418, 418, 208, 1);
-  L(600, 418, 628, 440, 0.9); L(1018, 418, 990, 440, 0.9); L(600, 626, 628, 606, 0.9); L(1018, 626, 990, 606, 0.9);
-  // a table with an old laptop, a glass of chai and a little plant
-  L(672, 566, 920, 566, 1.1); L(672, 574, 920, 574, 0.9); L(690, 574, 682, 606, 0.9); L(902, 574, 910, 606, 0.9);
-  R(716, 476, 104, 72, 1); R(726, 485, 84, 54, 0.8); P([[704, 548], [832, 548], [842, 564], [694, 564]], 1);
-  for (let i = 0; i < 5; i++) { const y = 496 + i * 9, x = 734 + (i === 2 ? 10 : 0); L(x, y, x + 24 + ((i * 37) % 40), y, 0.6); }
-  P([[858, 514], [890, 514], [886, 564], [862, 564]], 1); S([[866, 504], [861, 492], [868, 482], [863, 470]], 0.7, t.soft); S([[879, 504], [884, 490], [877, 480], [882, 468]], 0.7, t.soft);
-  // the "open" card
-  L(940, 418, 960, 446, 0.8); L(980, 418, 960, 446, 0.8); R(934, 446, 54, 28, 1);
-  // panel under the window
-  R(584, 652, 450, 46, 1.2); R(596, 660, 426, 30, 0.8);
-  // a potted plant by the door
-  P([[480, 632], [528, 632], [522, 682], [486, 682]], 1.1);
-  for (const [ex, ey] of [[462, 586], [490, 566], [504, 552], [530, 572], [548, 594]]) S([[504, 632], [(504 + ex) / 2 + 4, (632 + ey) / 2], [ex, ey]], 0.9);
-  // blade sign
-  L(120, 372, 82, 372, 1); L(92, 372, 92, 386, 0.8); R(66, 386, 52, 66, 1); steps.push(() => { pen(0.9); brush.circle(92, 419, 9); brush.line(92, 406, 92, 432); });
-  // a cat on the pavement, waiting to be let in
-  S([[1166, 711], [1182, 704], [1178, 690], [1168, 694]], 1.1);
-  steps.push(() => { pen(1.1); brush.noFill(); brush.beginShape(); for (const [x, y] of [[1118, 712], [1116, 680], [1122, 660], [1126, 642], [1124, 624], [1133, 634], [1141, 634], [1150, 622], [1150, 643], [1155, 664], [1162, 690], [1164, 712]]) brush.vertex(x, y); brush.endShape(true); });
-  // a few bricks on the pilasters
-  for (const [x, y] of [[124, 352], [130, 404], [124, 560], [128, 626], [1056, 360], [1060, 430], [1056, 580], [1062, 646]]) { L(x, y, x + 18, y, 0.6); L(x + 4, y + 9, x + 22, y + 9, 0.6); }
-  // string lights between the pilasters
-  const sag = (u) => [150 + 900 * u, 316 + 30 * 4 * u * (1 - u)];
-  S([0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1].map(sag), 1, t.ink);
-  // steps and street
-  R(186, 682, 270, 16, 1.1); R(174, 698, 294, 16, 1.1);
-  L(88, 714, 1112, 714, 1.3); L(20, 746, 420, 746, 0.9); L(470, 747, 780, 746, 0.9); L(830, 746, 1180, 747, 0.9);
-
-  // ---- the watercolour, after the ink
+  // the doorway between the middle columns
+  R(566, 380, 68, 217, 1); L(574, 388, 574, 597, 0.6);
+  // steps
+  R(208, 597, 784, 20, 1.1); R(186, 617, 828, 20, 1.1); R(164, 637, 872, 20, 1.2);
+  // ground
+  L(40, 657, 1160, 657, 1.2); L(20, 690, 470, 690, 0.8); L(520, 691, 820, 690, 0.8); L(870, 690, 1180, 691, 0.8);
+  // the logo in the pediment: a phi whose bowl is a golden spiral, winding in to a red dot (painted with the washes)
+  const PHI = (1 + Math.sqrt(5)) / 2, pR = 42, pcx = 600, pcy = 164 + 0.31 * pR;
+  steps.push(() => { brush.set('pen', t.ink, 2.1); brush.beginShape();
+    for (let i = 0; i <= 3.7 * 14; i++) { const th = (i / 14) * Math.PI / 2, r = pR * Math.pow(PHI, -th / (Math.PI / 2)), a = -Math.PI / 2 + th; brush.vertex(pcx + Math.cos(a) * r, pcy + Math.sin(a) * r); }
+    brush.endShape(); });
+  steps.push(() => { brush.set('pen', t.ink, 2.8); brush.line(pcx + 0.6, 128, pcx, pcy - 7); brush.line(pcx, pcy + 7, pcx - 0.6, 200); });
+  // palmettes on the corners and the top
+  for (const [px, py, s] of [[600, 94, 1], [176, 216, 0.8], [1024, 216, 0.8]]) for (const a of [-60, -30, 0, 30, 60]) {
+    const r = (a - 90) * Math.PI / 180; S([[px, py], [px + Math.cos(r) * 14 * s, py + Math.sin(r) * 14 * s], [px + Math.cos(r) * 24 * s, py + Math.sin(r) * 24 * s]], 0.7);
+  }
+  // an olive tree on the left, a cypress on the right
+  S([[70, 657], [74, 620], [66, 584], [76, 540], [70, 500]], 2.2); S([[80, 657], [82, 618], [76, 586]], 1.2);
+  S([[72, 540], [46, 506], [36, 490]], 1.1); S([[74, 528], [104, 498], [118, 484]], 1.1); S([[70, 504], [64, 468]], 1);
+  // an amphora by the steps
+  S([[128, 586], [122, 596], [120, 612], [112, 630], [118, 646], [126, 657]], 1.1); S([[148, 586], [154, 596], [156, 612], [164, 630], [158, 646], [150, 657]], 1.1);
+  L(124, 582, 152, 582, 1); L(126, 657, 150, 657, 1); L(116, 622, 160, 622, 0.6); L(114, 632, 162, 632, 0.6);
+  S([[124, 590], [112, 592], [114, 606], [120, 608]], 0.8); S([[152, 590], [164, 592], [162, 606], [156, 608]], 0.8);
+  P([[1100, 657], [1078, 560], [1084, 450], [1100, 360], [1116, 450], [1122, 560]], 1);
+  // two birds
+  for (const [bx, by, k] of [[420, 70, 1], [468, 54, 0.8]]) { S([[bx - 14 * k, by - 6 * k], [bx - 6 * k, by - 9 * k], [bx, by]], 0.8); S([[bx, by], [bx + 7 * k, by - 10 * k], [bx + 16 * k, by - 7 * k]], 0.8); }
   const inked = steps.length;
-  wash(() => brush.rect(608, 446, 402, 172), t.glow, 120, 0.12, [0.5, 0.35]);
-  wash(() => brush.rect(602, 420, 414, 30), t.glass, 70, 0.1, [0.4, 0.25]);
-  for (const x of [222, 336]) wash(() => brush.rect(x + 4, 380, 74, 190), t.glass, 62, 0.08, [0.35, 0.3]);
-  for (const x of [222, 336]) wash(() => brush.rect(x + 4, 592, 74, 74), t.door, 150, 0.06, [0.5, 0.4]);
-  wash(() => brush.rect(198, 354, 246, 10), t.door, 120, 0.05);
-  for (let i = 0; i < 8; i += 2) {
-    const a = 586 + i * 55.5, b = 570 + i * 59.5;
-    wash(() => brush.polygon([[a, 331], [a + 55.5, 331], [b + 59.5, 384], [b + 29.75, 397], [b, 384]]), t.red, 150, 0.06, [0.5, 0.45]);
-  }
-  wash(() => brush.polygon([[482, 634], [526, 634], [521, 680], [487, 680]]), t.red, 140, 0.05);
-  for (const [ex, ey] of [[462, 586], [490, 566], [504, 552], [530, 572], [548, 594]]) wash(() => brush.circle(ex, ey, 11), t.leaf, 140, 0.1);
-  wash(() => brush.rect(862, 524, 24, 38), t.glow, 190, 0.04, [0.6, 0.5]);
-  wash(() => brush.circle(470, 372, 26), t.glow, 120, 0.3, [0.3, 0.2]);
-  wash(() => brush.rect(728, 487, 80, 50), t.glass, 90, 0.04);
-  wash(() => brush.rect(70, 390, 44, 58), t.red, 110, 0.05);
-  wash(() => brush.polygon([[1119, 711], [1117, 680], [1123, 660], [1127, 643], [1125, 626], [1133, 635], [1141, 635], [1149, 624], [1149, 644], [1154, 665], [1161, 690], [1163, 711]]), t.door, 170, 0.03, [0.5, 0.3]);
-  // upstairs: shutters, glass, flowers, and one window still lit
-  for (const x0 of [250, 810]) {
-    for (const sx of [x0 - 46, x0 + 146]) wash(() => brush.rect(sx + 2, -58, 36, 166), t.door, 120, 0.05, [0.5, 0.4]);
-    wash(() => brush.rect(x0 + 4, -56, 132, 108), x0 === 810 ? t.glow : t.glass, x0 === 810 ? 120 : 60, 0.06, [0.4, 0.3]);
-    for (let k = 0; k < 7; k++) wash(() => brush.circle(x0 + 18 + k * 17, 48 - (k % 2) * 6, 8), k % 3 === 1 ? t.pink : t.red, 180, 0.04, [0.4, 0.5]);
-    wash(() => brush.rect(x0 + 10, 56, 120, 12), t.leaf, 140, 0.04);
-  }
-  for (let k = 0; k <= 12; k++) { const [x, y] = [150 + 900 * (k / 12), 316 + 120 * (k / 12) * (1 - k / 12) + 7]; wash(() => brush.circle(x, y, 7.5), t.glow, 240, 0.16, [0.3, 0.3]); }
-  // light on the glass
-  steps.push(() => { brush.set('marker', t.paper, 1.6); brush.line(640, 520, 700, 450); brush.line(658, 528, 712, 466); brush.line(236, 470, 276, 420); brush.line(350, 470, 390, 420); });
-  // shade under the cornice and the awning, and the street
-  wash(() => brush.rect(96, 716, 1008, 26), t.shade, 70, 0.2, [0.3, 0.2]);
+  wash(() => brush.circle(pcx, pcy, 4), t.red, 235, 0.02, [0.4, 0.6]);
+
+  // ---- the watercolour: painted like the old temples were, blue and red in the pediment and the frieze
+  // the pediment blue stops short of the phi disc, or the ochre under it goes green
+  wash(() => brush.polygon([[240, 205], [548, 127], [548, 205]]), t.blue, 110, 0.04, [0.5, 0.4]);
+  wash(() => brush.polygon([[652, 127], [960, 205], [652, 205]]), t.blue, 110, 0.04, [0.5, 0.4]);
+  wash(() => brush.rect(202, 228, 396, 26), t.red, 95, 0.03, [0.5, 0.4]);
+  wash(() => brush.rect(602, 228, 396, 26), t.red, 95, 0.03, [0.5, 0.4]);
+  wash(() => brush.rect(568, 382, 64, 213), t.glow, 175, 0.05, [0.5, 0.4]);
+  for (const cx of cols) wash(() => brush.polygon([[cx + 6, 326], [cx + 22, 326], [cx + 25, 582], [cx + 8, 582]]), t.blue, 95, 0.02, [0.4, 0.3]);
+  wash(() => brush.rect(166, 599, 868, 56), t.stone, 120, 0.05, [0.5, 0.35]);
+  for (const [px, py, s] of [[600, 90, 1], [176, 210, 0.8], [1024, 210, 0.8]]) wash(() => brush.circle(px, py - 10 * s, 13 * s), t.red, 170, 0.03);
+  // the olive canopy: one soft crown, then darker clumps in it
+  wash(() => brush.circle(76, 478, 50), t.leaf, 105, 0.14, [0.5, 0.4]);
+  wash(() => brush.circle(42, 494, 26), t.leaf, 110, 0.12, [0.5, 0.4]);
+  wash(() => brush.circle(114, 486, 26), t.leaf, 110, 0.12, [0.5, 0.4]);
+  for (const [x, y, r] of [[54, 470, 14], [96, 462, 15], [76, 444, 12], [34, 496, 10], [120, 492, 11]]) wash(() => brush.circle(x, y, r), t.dark, 120, 0.06, [0.5, 0.5]);
+  wash(() => brush.polygon([[124, 588], [152, 588], [158, 612], [162, 632], [152, 655], [124, 655], [114, 632], [118, 612]]), t.red, 150, 0.03, [0.5, 0.5]);
+  wash(() => brush.polygon([[1101, 655], [1080, 560], [1086, 452], [1100, 364], [1114, 452], [1120, 560]]), t.dark, 170, 0.04, [0.5, 0.4]);
+  wash(() => brush.rect(150, 659, 900, 24), t.sky, 80, 0.08, [0.3, 0.2]);
   return { steps, inked };
 }
 
@@ -140,7 +102,7 @@ export function paint(parent, { animate = true, onInk = () => {}, density = Math
   brush.scaleBrushes(2.4);
   brush.seed(26);
   brush.noiseSeed(26);
-  brush.translate(-W / 2, -H / 2 - TOP);
+  brush.translate(-W / 2, -H / 2);
   brush.wiggle(0.6);
   const { steps, inked } = plan();
   return new Promise((done) => {

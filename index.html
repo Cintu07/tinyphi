@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tinyphi · software for the computer you already have</title>
-<meta name="description" content="tinyphi makes small programs that run fast on the laptop you already own, and gives every one of them away. The first is seams, a diff viewer that opens a million-line diff in the browser in 0.19 s.">
+<meta name="description" content="tinyphi makes small programs that run well on ordinary computers, and gives all of them away. the first is seams, a diff viewer that opens a million-line diff in the browser in 0.19 s.">
 <link rel="canonical" href="https://tinyphi.tech/">
 <meta name="theme-color" content="#f3ece0" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0d0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#172a52" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tinyphi.tech/">
 <meta property="og:site_name" content="tinyphi">
 <meta property="og:title" content="tinyphi · software for the computer you already have">
-<meta property="og:description" content="Small programs that run fast on the laptop you already own, free and open source. The first is seams, a diff viewer for files too big for everything else.">
-<meta property="og:image" content="https://tinyphi.tech/assets/shop.jpg">
+<meta property="og:description" content="small programs that run well on ordinary computers, free and open source. the first is seams, a diff viewer for files too big for everything else.">
+<meta property="og:image" content="https://tinyphi.tech/assets/temple.jpg">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="958">
-<meta property="og:image:alt" content="A watercolour shop front with tinyphi over the door, an old laptop and a glass of chai in the window, and a cat outside">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="a watercolour greek temple with phi in the pediment, a lit doorway, an olive tree and a cypress">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://tinyphi.tech/assets/shop.jpg">
+<meta name="twitter:image" content="https://tinyphi.tech/assets/temple.jpg">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="fonts/east-sea-dokdo.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,69 +27,61 @@
 <style>
 @font-face { font-family: "Dokdo"; src: url("fonts/east-sea-dokdo.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "CMU Serif"; src: url("fonts/cmu-serif.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "CMU Serif"; src: url("fonts/cmu-serif-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
 @font-face { font-family: "CMU Typewriter"; src: url("fonts/cmu-typewriter-bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 
+/* colours come from the painting: blue ink, cream paper, ochre light, brick red */
 :root {
-  --paper: #f3ece0; --ink: #24427f; --text: #2a2a33; --soft: #6b6f7d; --rule: rgba(36, 66, 127, .18); --red: #c8452f;
+  --paper: #f3ece0; --ink: #24427f; --text: #2b3350; --soft: #5b6f9a; --rule: rgba(36, 66, 127, .2); --accent: #c8452f;
   --hand: "Dokdo", "Segoe Print", cursive; --serif: "CMU Serif", "Latin Modern Roman", "Times New Roman", serif;
   --type: "CMU Typewriter", "Courier Prime", "Courier New", monospace; --grain: .045;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #0d0d0e; --ink: #f1ede4; --text: #d9d5cc; --soft: #8d8a84; --rule: rgba(241, 237, 228, .14); --red: #ff8a6b; --grain: .07; }
+  /* night: the ink becomes the sky, the paper becomes the text, the doorway's ochre is the light */
+  :root { --paper: #172a52; --ink: #f3ece0; --text: #e3dccd; --soft: #9dbbe6; --rule: rgba(157, 187, 230, .25); --accent: #f0b04a; --grain: .06; }
 }
 * { box-sizing: border-box; }
 html { background: var(--paper); color-scheme: light dark; }
-body { margin: 0; color: var(--text); font: 400 20px/1.72 var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; color: var(--text); font: 400 20px/1.72 var(--serif); -webkit-font-smoothing: antialiased; overflow-x: hidden; text-transform: lowercase; }
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: var(--grain); mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E"); }
 @media (prefers-color-scheme: dark) { body::after { mix-blend-mode: screen; } }
-a { color: inherit; text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: var(--red); }
-a:focus-visible { outline: 2px dashed var(--red); outline-offset: 4px; }
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px dashed var(--accent); outline-offset: 4px; }
 p { margin: 0 0 1.1em; }
-.label { font: 700 13px/1.4 var(--type); letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+.label { font: 700 14px/1.4 var(--type); letter-spacing: .06em; color: var(--soft); }
 
 /* ------------------------------------------------------------ corners */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 26px clamp(18px, 4vw, 56px); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; font: 700 17px/1 var(--type); letter-spacing: .04em; color: var(--ink); }
-.brand img { width: 40px; height: 40px; border-radius: 9px; transform: rotate(-4deg); }
+.brand img { width: 40px; height: 40px; border-radius: 9px; }
 .top nav { display: flex; gap: clamp(14px, 2.6vw, 30px); }
 .top nav a { text-decoration: none; }
-.top nav a:hover { color: var(--red); }
+.top nav a:hover { color: var(--accent); }
 
 /* ------------------------------------------------------------ hero */
 .hero { padding: clamp(10px, 3vh, 36px) clamp(18px, 4vw, 56px) 0; text-align: center; }
 h1 { margin: 0 auto; max-width: 15em; font: 400 clamp(54px, 8.4vw, 124px)/.92 var(--hand); color: var(--ink); letter-spacing: -.005em; }
-h1 .red { color: var(--red); }
-.shop { position: relative; margin: clamp(28px, 5vh, 60px) auto 0; max-width: 1120px; aspect-ratio: 1200 / 958; container-type: inline-size; color: #24427f; }
-.shop canvas, .shop img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.shop img { visibility: hidden; }
-.shop.still img { visibility: visible; }
-.shop .on { position: absolute; z-index: 2; transform: translate(-50%, -50%); white-space: nowrap; line-height: 1; font-family: var(--hand); opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
-.shop.lettered .on, .shop.still .on { opacity: 1; }
-.shop .sign { left: 50%; top: 45.7%; font-size: 9.6cqw; }
-.shop .est { left: 50%; top: 20.9%; font-size: 2.5cqw; }
-.shop .glass { left: 58.5%; top: 66%; font-size: 2.7cqw; }
-.shop .card { left: 80.1%; top: 68.9%; font-size: 1.9cqw; }
+h1 .lit { color: var(--accent); }
+.temple { position: relative; margin: clamp(28px, 5vh, 60px) auto 0; max-width: 1120px; aspect-ratio: 1200 / 720; container-type: inline-size; color: #24427f; }
+.temple canvas, .temple img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.temple img { visibility: hidden; }
+.temple.still img { visibility: visible; }
+.temple .name { position: absolute; z-index: 2; left: 50%; top: 38.2%; transform: translate(-50%, -50%); line-height: 1; white-space: nowrap;
+  font: 400 3.1cqw/1 var(--hand); letter-spacing: .34em; padding-left: .34em; opacity: 0; transition: opacity 1.2s ease; pointer-events: none; }
+.temple.lettered .name, .temple.still .name { opacity: 1; }
 @media (prefers-color-scheme: dark) {
-  /* at night the painting hangs on the wall; watercolour only darkens, so it can't glow on black */
-  .shop { background: #f3ece0; padding: 0; border-radius: 4px; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 10px #f3ece0, 0 0 0 11px rgba(255,255,255,.08); }
+  /* watercolour only darkens, so at night the painting hangs as a card of paper */
+  .temple { background: #f3ece0; border-radius: 4px; overflow: hidden; box-shadow: 0 30px 80px rgba(6, 14, 34, .55); }
 }
-.lede { margin: clamp(28px, 5vh, 52px) auto 0; max-width: 31em; font-style: italic; font-size: clamp(21px, 1.9vw, 26px); line-height: 1.5; color: var(--text); }
+.lede { margin: clamp(30px, 5vh, 56px) auto 0; max-width: 30em; font-size: clamp(21px, 1.9vw, 25px); line-height: 1.5; color: var(--text); }
 
 /* ------------------------------------------------------------ the column */
-main { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+main { max-width: 660px; margin: 0 auto; padding: 0 22px; }
 section { padding-top: clamp(64px, 11vh, 120px); }
-h2 { margin: 0 0 18px; font: 700 21px/1.3 var(--type); color: var(--ink); text-transform: lowercase; padding-bottom: 10px; border-bottom: 1px dashed var(--rule); }
-ol { margin: 0; padding: 0; list-style: none; counter-reset: rule; }
-ol li { position: relative; padding-left: 46px; margin-bottom: .9em; counter-increment: rule; }
-ol li::before { content: counter(rule, decimal-leading-zero); position: absolute; left: 0; top: .2em; font: 700 15px/1.6 var(--type); color: var(--red); }
-blockquote { margin: 0; padding: 0; }
-blockquote p { margin: 0; font: 400 clamp(38px, 5vw, 60px)/1.05 var(--hand); color: var(--ink); }
-blockquote mark { color: inherit; background: linear-gradient(transparent 60%, color-mix(in srgb, var(--red) 40%, transparent) 60%, color-mix(in srgb, var(--red) 40%, transparent) 88%, transparent 88%); }
-blockquote footer { margin-top: 16px; }
-.links { display: flex; flex-wrap: wrap; gap: 6px 28px; font: 700 15px/1.6 var(--type); letter-spacing: .04em; }
+h2 { margin: 0 0 18px; font: 700 20px/1.3 var(--type); color: var(--ink); padding-bottom: 10px; border-bottom: 1px dashed var(--rule); }
+.rules p { padding-left: 22px; border-left: 2px solid var(--rule); }
+.seams { margin-top: clamp(64px, 11vh, 120px); padding-top: 22px; border-top: 1px dashed var(--rule); }
 
 /* ------------------------------------------------------------ corners again */
 .bottom { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: clamp(90px, 16vh, 170px) clamp(18px, 4vw, 56px) 30px; }
@@ -100,60 +92,43 @@ blockquote footer { margin-top: 16px; }
   body { font-size: 19px; }
   .top nav .hide { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .shop .on { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .temple .name { transition: none; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <a class="brand" href="/"><img src="assets/logo-192.png" alt="" width="40" height="40">tinyphi</a>
-  <nav class="label"><a href="#seams">seams</a><a href="#rules">rules</a><a class="hide" href="https://x.com/pawankalyandev/status/2125237640152928426">essay</a><a href="https://github.com/Cintu07">github</a></nav>
+  <nav class="label"><a href="#seams">seams</a><a href="#how">how</a><a class="hide" href="https://x.com/pawankalyandev/status/2125237640152928426">essay</a><a href="https://github.com/Cintu07">github</a></nav>
 </header>
 
 <div class="hero">
-  <h1>software for the computer you <span class="red">already</span> have</h1>
-  <figure class="shop" id="shop" role="img" aria-label="A watercolour two-storey shop with tinyphi over the door, flower boxes on the balconies, string lights, an old laptop and a glass of chai in the window, and a cat waiting outside">
-    <img src="assets/shop.webp" alt="" width="1200" height="958">
-    <span class="on est">est. 2026</span>
-    <span class="on sign">tinyphi</span>
-    <span class="on glass">small programs</span>
-    <span class="on card">open</span>
+  <h1>software for the computer you <span class="lit">already</span> have</h1>
+  <figure class="temple" id="temple" role="img" aria-label="a watercolour greek temple with tinyphi on the architrave, phi in the pediment, a lit doorway between six columns, an olive tree and a cypress">
+    <img src="assets/temple.webp" alt="" width="1200" height="720">
+    <span class="name">tinyphi</span>
   </figure>
-  <p class="lede">tinyphi makes small programs that run fast on the laptop you own today, and gives every one of them away.</p>
+  <p class="lede">tinyphi makes small programs that run well on ordinary computers, and gives all of them away.</p>
 </div>
 
 <main>
   <section>
     <h2>what we're trying to do</h2>
-    <p>a laptop with 8 gb of ram can still struggle with a browser and an editor open, and neither of them is doing anything hard. fifty posts on x come to a few kilobytes of text. the tab showing them takes several hundred megabytes.</p>
-    <p>tinyphi makes small programs for that laptop. each one does a single job and costs about what the job costs, so editing a config file should cost about as much as editing a text file. everything we make is free and open source under the mit licence, and it stays free.</p>
+    <p>most computers in the world aren't new. they're four or five years old, with 8 gb of memory, and they were fast enough the day they were bought. the hardware didn't get slower. the software got heavier, and now a browser, a chat app and an editor can fill that memory before anyone has opened a large file.</p>
+    <p>a lot of that weight comes from assuming everyone has a fast machine. developers usually do. everyone else pays for it in waiting, and then in the price of a new laptop.</p>
+    <p>tinyphi makes programs for the computers people actually have. each one does one job, and it should use about as much memory as the job needs, on the first morning and after it has been open for a week. they're free and open source under the mit licence, and they'll stay free.</p>
   </section>
 
-  <section id="rules">
-    <h2>the rules</h2>
-    <ol>
-      <li>set a memory budget before writing any code, then measure the program after a full working day, not after its first thirty seconds.</li>
-      <li>don't bundle a browser engine to draw a window that a few kilobytes of native code could draw.</li>
-      <li>nothing runs unless you asked for it. that includes ai features.</li>
-      <li>no sign-up and no tracking, and there's no paid tier.</li>
-      <li>know when to stop. a week spent saving a few kilobytes is a week wasted.</li>
-    </ol>
+  <section id="how" class="rules">
+    <h2>how we build</h2>
+    <p>we set a memory budget before writing code, and we measure after a full day of use, not after the first thirty seconds.</p>
+    <p>we don't ship a whole browser engine to draw one window.</p>
+    <p>nothing runs unless you ask for it, and that includes ai features.</p>
+    <p>there's no sign-up and no tracking, and there's no paid tier.</p>
+    <p>we know when to stop. a week spent saving a few kilobytes is usually a week wasted.</p>
   </section>
 
-  <section>
-    <blockquote>
-      <p>the cost of that assumption doesn't disappear. it shows up on <mark>somebody else's computer,</mark> and eventually, in the price of their next one.</p>
-      <footer class="label">from <a href="https://x.com/pawankalyandev/status/2125237640152928426">the essay behind tinyphi</a></footer>
-    </blockquote>
-  </section>
-
-  <section id="seams">
-    <h2>seams, our first tool</h2>
-    <p>seams is a diff viewer for files too big for everything else. the diff engine was written in x86-64 assembly and then ported to webassembly, where it's 5,943 bytes. the view is drawn with webgl, only the rows on screen, and a million-line diff opens in the browser in 0.19 s.</p>
-    <p>on a million-line file with one edit it's about 7 times faster than git diff, and with a hundred edits about 3 times. on a 300-line file the two take about the same, 3.2 ms against 3.7 ms.</p>
-    <p>it runs in a browser, which is a bit funny after everything above. diffs live on github and people already read them in a browser tab, so that's where it went. there's also a command-line version that writes unified diffs and does three-way merges.</p>
-    <p class="links"><a href="https://cintu07.github.io/seams/">open seams</a><a href="https://github.com/Cintu07/seams">the source</a></p>
-  </section>
+  <p id="seams" class="seams">our first one is <a href="https://cintu07.github.io/seams/">seams</a>, a diff viewer that opens a million-line diff in the browser in 0.19 s.</p>
 </main>
 
 <footer class="bottom label">
@@ -162,14 +137,14 @@ blockquote footer { margin-top: 16px; }
 </footer>
 
 <script type="module">
-// paint the shop with p5.brush when WebGL2 is there; otherwise, or if anything fails, show the same picture as an image
-const shop = document.getElementById('shop');
-const still = () => shop.classList.add('still');
+// paint the temple with p5.brush when webgl2 is there; otherwise, or if anything fails, show the same picture as an image
+const temple = document.getElementById('temple');
+const still = () => temple.classList.add('still');
 const gl = document.createElement('canvas').getContext('webgl2');
 if (!gl) still();
 else import('./hero.mjs').then(({ paint }) => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  return paint(shop, { animate: !calm, onInk: () => shop.classList.add('lettered') });
+  return paint(temple, { animate: !calm, onInk: () => temple.classList.add('lettered') });
 }).catch(still);
 </script>
 </body>
